@@ -1,5 +1,6 @@
 """
 HedgeNet : réseau de neurones qui apprend une stratégie de couverture (Deep Hedging).
+Version S3 : ajout de train_hedgenet_full() (nouvelles trajectoires, validation, early stopping).
 
 Ce fichier réutilise le code d'Aymane :
 - src/data.py    -> simulate_gbm() donne les trajectoires S de forme (n_paths, n_steps + 1)
