@@ -90,4 +90,56 @@
     <menuitem id="menu_derives_root" name="Derives" sequence="10"/>
     <menuitem id="menu_forward" name="Forwards" parent="menu_derives_root" action="action_forward"/>
     <menuitem id="menu_option" name="Options" parent="menu_derives_root" action="action_option"/>
+    <record id="view_simulation_couverture_form" model="ir.ui.view">
+        <field name="name">cours.simulation.couverture.form</field>
+        <field name="model">cours.simulation.couverture</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Simulation">
+                        <field name="name"/>
+                        <field name="method"/>
+                    </group>
+                    <group string="Paramètres de marché">
+                        <field name="S0"/>
+                        <field name="K"/>
+                        <field name="T"/>
+                        <field name="sigma"/>
+                        <field name="transaction_cost"/>
+                        <field name="n_trajectories"/>
+                    </group>
+                    <group string="Résultats">
+                        <field name="pnl_mean"/>
+                        <field name="pnl_std"/>
+                        <field name="var_95"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_simulation_couverture_tree" model="ir.ui.view">
+        <field name="name">cours.simulation.couverture.tree</field>
+        <field name="model">cours.simulation.couverture</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="method"/>
+                <field name="transaction_cost"/>
+                <field name="n_trajectories"/>
+                <field name="pnl_mean"/>
+                <field name="pnl_std"/>
+                <field name="var_95"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_simulation_couverture" model="ir.actions.act_window">
+        <field name="name">Simulations de couverture</field>
+        <field name="res_model">cours.simulation.couverture</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_simulation_couverture" name="Simulations de couverture"
+            parent="menu_derives_root" action="action_simulation_couverture"/>        
 </odoo>
