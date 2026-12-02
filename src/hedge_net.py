@@ -12,10 +12,14 @@ donc les 3 stratégies (naïve, Delta BS, HedgeNet) se comparent avec les mêmes
 import torch
 import torch.nn as nn
 
+import copy
+
 try:
     from src.pricing import compute_hedging_pnl  # import depuis la racine du dépôt (notebooks)
+    from src.data import simulate_gbm
 except ImportError:
     from pricing import compute_hedging_pnl  # import depuis le dossier src/
+    from data import simulate_gbm
 
 
 class HedgeNet(nn.Module):
@@ -119,3 +123,87 @@ def train_hedgenet(
         print(f"Epoch {epoch + 1}/{epochs} - Var(P&L) = {losses[-1]:.4f}")
 
     return model, losses
+
+
+def train_hedgenet_full(
+    K: float,
+    S0: float = 100.0,
+    r: float = 0.03,
+    sigma: float = 0.2,
+    T: float = 1.0,
+    n_steps: int = 30,
+    c: float = 1e-3,
+    max_epochs: int = 100,
+    paths_per_epoch: int = 100_000,
+    val_paths: int = 20_000,
+    batch_size: int = 10_000,
+    lr: float = 1e-3,
+    patience: int = 10,
+    seed: int = 0,
+    device: str = "cpu",
+) -> tuple[HedgeNet, dict[str, list[float]]]:
+    """
+    Entraînement complet (S3) :
+    - nouvelles trajectoires GBM à chaque epoch (le réseau ne voit jamais deux fois les mêmes)
+    - jeu de validation fixe pour suivre la qualité du réseau
+    - early stopping : on arrête si la validation ne s'améliore plus pendant `patience` epochs,
+      et on garde les meilleurs poids.
+
+    Retourne le meilleur modèle et l'historique des pertes (train et validation).
+    """
+    torch.manual_seed(seed)
+    model = HedgeNet().to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+
+    # Jeu de validation fixe (seed différente du train=42 et du test=123 d'Aymane)
+    S_val = simulate_gbm(S0, r, sigma, T, n_steps, val_paths, seed=7, device=device)
+
+    history = {"train": [], "val": []}
+    best_val = float("inf")
+    best_weights = copy.deepcopy(model.state_dict())
+    epochs_without_progress = 0
+
+    for epoch in range(max_epochs):
+        # 1) Entraînement sur de nouvelles trajectoires
+        model.train()
+        S_epoch = simulate_gbm(S0, r, sigma, T, n_steps, paths_per_epoch, seed=None, device=device)
+        epoch_loss = 0.0
+        n_batches = 0
+
+        for start in range(0, paths_per_epoch, batch_size):
+            S_batch = S_epoch[start : start + batch_size]
+            deltas = hedgenet_strategy(model, S_batch, K, T)
+            pnl, _ = compute_hedging_pnl(S_batch, deltas, K, c)
+            loss = pnl.var()
+
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+
+            epoch_loss += loss.item()
+            n_batches += 1
+
+        # 2) Évaluation sur la validation
+        model.eval()
+        with torch.no_grad():
+            deltas_val = hedgenet_strategy(model, S_val, K, T)
+            pnl_val, _ = compute_hedging_pnl(S_val, deltas_val, K, c)
+            val_loss = pnl_val.var().item()
+
+        history["train"].append(epoch_loss / n_batches)
+        history["val"].append(val_loss)
+        print(f"Epoch {epoch + 1:3d} | train Var(P&L) = {history['train'][-1]:.4f} | val Var(P&L) = {val_loss:.4f}")
+
+        # 3) Early stopping
+        if val_loss < best_val:
+            best_val = val_loss
+            best_weights = copy.deepcopy(model.state_dict())
+            epochs_without_progress = 0
+        else:
+            epochs_without_progress += 1
+            if epochs_without_progress >= patience:
+                print(f"Arrêt anticipé à l'epoch {epoch + 1} (meilleure validation : {best_val:.4f})")
+                break
+
+    model.load_state_dict(best_weights)
+    return model, history
