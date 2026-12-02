@@ -1,0 +1,4 @@
+,Moyenne P&L,Écart-type P&L,Quantile 5%,VaR 95%,CVaR 95%,Risque entropique,Coût transaction moyen,Coût transaction total
+Sans couverture (Naïve),-0.203,14.4657,-30.7962,30.7962,43.2606,82.5538,0.0,0.0
+Delta Black-Scholes,1.2992,1.4201,-1.0846,1.0846,1.8334,-0.7567,0.2282,4563.8022
+Deep Hedging (HedgeNet),1.1403,6.7311,-11.6862,11.6862,17.7887,29.6732,0.0524,1048.8289

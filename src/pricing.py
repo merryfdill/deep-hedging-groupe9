@@ -131,7 +131,43 @@ def summarize_pnl(
         f"VaR {int(alpha * 100)}%": value_at_risk(pnl, alpha),
         f"CVaR {int(alpha * 100)}%": conditional_value_at_risk(pnl, alpha),
         "Coût transaction moyen": costs.mean().item(),
+        "Coût transaction total": costs.sum().item(),
     }
     if lambda_risk is not None:
         metrics["Risque entropique"] = entropic_risk(pnl, lambda_risk)
     return metrics
+
+def evaluate_all_strategies(
+    S: torch.Tensor,
+    K: float,
+    T: float,
+    r: float,
+    sigma: float,
+    c: float = 1e-3,
+    hedgenet_deltas: torch.Tensor | None = None,
+    lambda_risk: float | None = 0.5,
+) -> tuple[dict[str, torch.Tensor], dict[str, dict[str, float]]]:
+    """
+    Évalue et compare les stratégies (Naïve, Delta BS, et HedgeNet si fourni)
+    sur un même jeu de trajectoires S.
+    """
+    prime_bs = bs_call_price(float(S[0, 0].item()), K, T, r, sigma)
+
+    strategies_deltas = {
+        "Sans couverture (Naïve)": naive_strategy(S, mode="no_hedge"),
+        "Delta Black-Scholes": bs_delta_strategy(S, K, T, r, sigma),
+    }
+    if hedgenet_deltas is not None:
+        strategies_deltas["Deep Hedging (HedgeNet)"] = hedgenet_deltas
+
+    pnl_dict: dict[str, torch.Tensor] = {}
+    metrics_dict: dict[str, dict[str, float]] = {}
+
+    for name, deltas in strategies_deltas.items():
+        pnl, costs = compute_hedging_pnl(
+            S, deltas, K, c=c, include_premium=True, premium=prime_bs
+        )
+        pnl_dict[name] = pnl
+        metrics_dict[name] = summarize_pnl(pnl, costs, lambda_risk=lambda_risk)
+
+    return pnl_dict, metrics_dict
