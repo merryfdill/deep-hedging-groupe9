@@ -90,42 +90,68 @@
     <menuitem id="menu_derives_root" name="Derives" sequence="10"/>
     <menuitem id="menu_forward" name="Forwards" parent="menu_derives_root" action="action_forward"/>
     <menuitem id="menu_option" name="Options" parent="menu_derives_root" action="action_option"/>
+
+    <!-- Formulaire de simulation de couverture -->
     <record id="view_simulation_couverture_form" model="ir.ui.view">
         <field name="name">cours.simulation.couverture.form</field>
         <field name="model">cours.simulation.couverture</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Simulation de couverture">
+
+                <header>
+                    <button name="action_lancer_simulation"
+                            string="Lancer la simulation"
+                            type="object"
+                            class="oe_highlight"/>
+                </header>
+
                 <sheet>
-                    <group string="Simulation">
-                        <field name="name"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                   placeholder="Nom de la simulation"/>
+                        </h1>
+                    </div>
+
+                    <group string="Stratégie de couverture">
                         <field name="method"/>
                     </group>
-                    <group string="Paramètres de marché">
-                        <field name="S0"/>
-                        <field name="K"/>
-                        <field name="T"/>
-                        <field name="sigma"/>
-                        <field name="transaction_cost"/>
-                        <field name="n_trajectories"/>
+
+                    <group string="Paramètres de simulation">
+                        <group string="Paramètres de marché">
+                            <field name="S0"/>
+                            <field name="K"/>
+                            <field name="T"/>
+                            <field name="sigma"/>
+                        </group>
+
+                        <group string="Configuration">
+                            <field name="transaction_cost"
+                                   digits="[16, 4]"/>
+                            <field name="n_trajectories"/>
+                        </group>
                     </group>
-                    <group string="Résultats">
-                        <field name="pnl_mean"/>
-                        <field name="pnl_std"/>
-                        <field name="var_95"/>
+
+                    <group string="Résultats de simulation">
+                        <field name="pnl_mean" readonly="1"/>
+                        <field name="pnl_std" readonly="1"/>
+                        <field name="var_95" readonly="1"/>
                     </group>
                 </sheet>
+
             </form>
         </field>
     </record>
 
+    <!-- Vue liste des simulations -->
     <record id="view_simulation_couverture_tree" model="ir.ui.view">
         <field name="name">cours.simulation.couverture.tree</field>
         <field name="model">cours.simulation.couverture</field>
         <field name="arch" type="xml">
-            <tree>
+            <tree string="Simulations de couverture">
                 <field name="name"/>
                 <field name="method"/>
-                <field name="transaction_cost"/>
+                <field name="transaction_cost" digits="[16, 4]"/>
                 <field name="n_trajectories"/>
                 <field name="pnl_mean"/>
                 <field name="pnl_std"/>
@@ -134,12 +160,17 @@
         </field>
     </record>
 
+    <!-- Action -->
     <record id="action_simulation_couverture" model="ir.actions.act_window">
         <field name="name">Simulations de couverture</field>
         <field name="res_model">cours.simulation.couverture</field>
         <field name="view_mode">tree,form</field>
     </record>
 
-    <menuitem id="menu_simulation_couverture" name="Simulations de couverture"
-            parent="menu_derives_root" action="action_simulation_couverture"/>        
+    <!-- Menu -->
+    <menuitem id="menu_simulation_couverture"
+              name="Simulations de couverture"
+              parent="menu_derives_root"
+              action="action_simulation_couverture"/>
+
 </odoo>
