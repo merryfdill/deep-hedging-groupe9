@@ -108,8 +108,7 @@
                 <sheet>
                     <div class="oe_title">
                         <h1>
-                            <field name="name"
-                                   placeholder="Nom de la simulation"/>
+                            <field name="name" placeholder="Nom de la simulation"/>
                         </h1>
                     </div>
 
@@ -122,21 +121,42 @@
                             <field name="S0"/>
                             <field name="K"/>
                             <field name="T"/>
+                            <field name="r"/>
                             <field name="sigma"/>
                         </group>
 
                         <group string="Configuration">
-                            <field name="transaction_cost"
-                                   digits="[16, 4]"/>
+                            <field name="transaction_cost" digits="[16, 4]"/>
                             <field name="n_trajectories"/>
+                            <field name="n_steps"/>
                         </group>
                     </group>
 
-                    <group string="Résultats de simulation">
-                        <field name="pnl_mean" readonly="1"/>
-                        <field name="pnl_std" readonly="1"/>
-                        <field name="var_95" readonly="1"/>
-                    </group>
+                    <notebook>
+                        <page string="Résultats de simulation">
+                            <group>
+                                <group string="Indicateurs de performance">
+                                    <field name="prime_bs" readonly="1"/>
+                                    <field name="pnl_mean" readonly="1"/>
+                                    <field name="pnl_std" readonly="1"/>
+                                </group>
+                                <group string="Risque et coûts de transaction">
+                                    <field name="var_95" readonly="1"/>
+                                    <field name="cvar_95" readonly="1"/>
+                                    <field name="mean_cost" readonly="1"/>
+                                    <field name="total_cost" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Graphique comparatif (3 stratégies)">
+                            <field name="chart_comparatif"
+                                   widget="image"
+                                   readonly="1"
+                                   nolabel="1"
+                                   options="{'size': [900, 450]}"/>
+                        </page>
+                    </notebook>
                 </sheet>
 
             </form>
@@ -156,6 +176,8 @@
                 <field name="pnl_mean"/>
                 <field name="pnl_std"/>
                 <field name="var_95"/>
+                <field name="cvar_95"/>
+                <field name="mean_cost"/>
             </tree>
         </field>
     </record>
