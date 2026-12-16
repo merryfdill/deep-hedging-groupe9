@@ -1,0 +1,52 @@
+% 7_conclusion.tex : Conclusion et prochaines étapes
+\section{Conclusion et Prochaines Étapes}
+\label{sec:conclusion}
+
+\subsection{Résumé de la Semaine 5}
+
+La semaine 5 a été marquée par la finalisation de l'intégration IA $\rightarrow$ Odoo. Les résultats clés sont les suivants :
+
+\begin{enumerate}
+    \item Les 41 tests pytest passent, incluant les 6 tests d'intégration automatisés T19.
+    \item Les résultats Odoo (moyenne P&L 1,2415, écart-type 1,2972, VaR 95 \% 0,9037, CVaR 95 \% 1,7028, coût moyen 0,2170, coût total 4 340,67) sont identiques à ceux de la méthode Python pour les paramètres de référence.
+    \item Le bouton "Lancer la simulation" dans Odoo fonctionne correctement et utilise le modèle HedgeNet entraîné.
+    \item L'analyse T16 (réalisée en S4) confirme que HedgeNet réduit l'écart-type du P&L d'environ 9 \% et les frais de transaction de 4,89 \% par rapport au Delta de Black-Scholes.
+\end{enumerate}
+
+\subsection{Éléments Vérifiés}
+
+\begin{itemize}
+    \item T11 : 41 tests pytest réussis.
+    \item T16 : Analyse HedgeNet (écart-type −9 \%, frais −4,89 \%), réalisée en S4.
+    \item T17 : Résultats Odoo validés identiques à Python.
+    \item T19 : Tests automatisés d'intégration IA $\rightarrow$ Odoo (6 tests + suite pytest).
+    \item Graphique comparatif T18 présent dans \texttt{docs/images/week\_5/}.
+\end{itemize}
+
+\subsection{Points Restants à Confirmer}
+
+\begin{itemize}
+    \item Tests manuels Odoo des saisies invalides (prix nul/négatif, volatilité nulle, coût négatif, zéro trajectoire, modèle absent).
+    \item Avertissement portabilité : absence de PyTorch et matplotlib dans \texttt{docker-compose.yml}.
+    \item T20 (S6), T23 (S6--S7), T24 (S7) : planification future.
+    \item Mini-compte rendu J5 (S5) : nécessite preuve d'avancement.
+\end{itemize}
+
+\subsection{Prochaines Étapes (Mouaad)}
+
+\begin{enumerate}
+    \item Vérifier les tests manuels Odoo des saisies invalides (Aymane et Meryem).
+    \item Surveiller le risque portabilité PyTorch/matplotlib (Aymane).
+    \item Finaliser le rapport complet et mettre à jour le Gantt (Mouaad).
+    \item Présenter le mini-compte rendu S5 au groupe.
+\end{enumerate}
+
+\subsection{Répartition des Responsabilités S5}
+
+\begin{tabular}{ll}
+    Aymane BAKACHE & Brancher bouton Odoo, tests de saisies invalides \\
+    Meryem EL FDILL & Tests pytest, tests d'intégration, cas d'erreur Odoo \\
+    Sara LAMRAIDI & Analyse IA, interprétation T16, résultats \\
+    Marouane BAKRIM & Indicateurs, graphiques, données \\
+    Mouaad ESSAGHIR & Chef de projet, rapport final, Gantt \\
+\end{tabular}

@@ -1,0 +1,69 @@
+% 2_bilan.tex : Bilan de la semaine 5
+\section{Bilan de la Semaine 5}
+\label{sec:bilan}
+
+Cette section fait le point sur les tâches réalisées, les éléments validés et les points restant à confirmer ou à compléter par les autres membres du groupe.
+
+\subsection{Réalisation des Tâches Clés}
+
+\subsubsection{T11 : Tests pytest complets}
+Le dépôt indique que la suite complète compte 41 tests pytest qui passent (\texttt{python -m pytest tests/ -v}). Ces tests couvrent le simulateur, les indicateurs de P&L et le calcul des Deltas. Statut : terminé.
+
+\subsubsection{T16 : Analyse HedgeNet (réalisée en S4)}
+L'analyse réalisée par Sara (T16, initialement prévue en S5) a été finalisée en S4. Les résultats montrent que HedgeNet réduit l'écart-type du P&L d'environ 9 \% par rapport à la couverture Delta classique, et les frais de transaction de 4,89 \% pour les coûts positifs étudiés. Ce travail a été transféré à Sara à la fin de la S4. Statut : terminé.
+
+\subsubsection{T17 : Résultats Odoo validés}
+La comparaison entre les résultats Python et les valeurs affichées dans Odoo confirme l'intégration. Pour les paramètres de référence (S0=100, K=100, T=1, r=0,03, σ=0,2, 30 pas, c=0,001, 20 000 trajectoires, seed=123) :
+\begin{itemize}
+    \item Moyenne P&L : 1,2415 (Python) = 1,2415 (Odoo) ✅
+    \item Écart-type du P&L : 1,2972 (Python) = 1,2972 (Odoo) ✅
+    \item VaR 95 \% : 0,9037 (Python) = 0,9037 (Odoo) ✅
+    \item CVaR 95 \% : 1,7028 (Python) = 1,7028 (Odoo) ✅
+    \item Coût moyen : 0,2170 (Python) = 0,2170 (Odoo) ✅
+    \item Coût total : ≈ 4 340,67 (Odoo) ✅
+\end{itemize}
+Statut : résultats validés.
+
+\subsubsection{T19 : Tests d'intégration IA $\rightarrow$ Odoo}
+Les tests automatiques (sans Odoo) du fichier \texttt{tests/test\_integration\_s5.py} vérifient :
+\begin{itemize}
+    \item Présence du modèle \texttt{models/hedgenet.pt}
+    \item Lancement complet de la chaîne (simulation GBM $\rightarrow$ chargement modèle $\rightarrow$ calcul de deltas $\rightarrow$ évaluation des 3 stratégies)
+    \end{itemize}
+Suite complète : 41 tests passent (incluant les 6 tests d'intégration automatisés T19). Statut : tests automatisés validés.
+
+\subsubsection{T18 : Graphique comparatif}
+Le graphique comparatif (HedgeNet vs Delta de Black-Scholes) est visible dans \texttt{docs/images/week_5/odoo\_hedgenet\_graphique.png}. La tâche était planifiée sur S5--S6. Statut : visible mais en cours de validation.
+
+\subsection{Éléments Restant à Confirmer / À Compléter}
+
+\paragraph{Tests manuels Odoo (saisies invalides)}
+Selon la documentation, les tests manuels suivants dans Odoo restent à effectuer :
+\begin{itemize}
+    \item Prix nul/négatif (S0 = 0) : message attendu « Le prix initial et le strike doivent être positifs. »
+    \item Volatilité nulle (σ = 0) : message attendu « La maturité et la volatilité doivent être positives. »
+    \item Coût négatif (c = −0,01) : message attendu « Le coût de transaction ne peut pas être négatif. »
+    \item Zéro trajectoire : message attendu « Le nombre de trajectoires et le nombre de pas doivent être positifs. »
+    \item Modèle absent (hedgenet.pt renommé) : message attendu « Fichier modèle 'models/hedgenet.pt' introuvable… »
+\end{itemize}
+Ces tests sont prévus dans la fonction \texttt{action\_lancer\_simulation} mais n'ont pas été vérifiés manuellement.
+
+\paragraph{Avertissement portabilité}
+La documentation \texttt{docs/tests\_integration\_s5.md} signale l'absence de PyTorch et matplotlib dans \texttt{docker-compose.yml} comme risque de portabilité. Bien que le fonctionnement soit confirmé sur l'environnement actuel, ce point est à surveiller pour les déploiements sur d'autres postes. Statut : point de vigilance, non confirmé comme défaillant.
+
+\paragraph{T20--T24 (planification future)}
+\begin{itemize}
+    \item T20 : Prévu en S6
+    \item T23 : Prévu en S6--S7
+    \item T24 : Prévu en S7
+\end{itemize}
+Ces tâches ne sont pas marquées comme présentées dans ce rapport sans preuve d'avancement.
+
+\subsection{Distribution des Rôles S5}
+\begin{tabular}{ll}
+    Aymane BAKACHE & Développeur Odoo \\
+    Meryem EL FDILL & Testeuse / Intégration \\
+    Sara LAMRAIDI & Ingénieure IA \\
+    Marouane BAKRIM & Quant / Data \\
+    Mouaad ESSAGHIR & Chef de projet \\
+\end{tabular}

@@ -1,0 +1,59 @@
+% Guide de compilation rapide pour Overleaf
+% Déposez ce dossier sur Overleaf et cliquez sur "Recompile"
+% ou utilisez la ligne de commande :
+%
+%   cd rapport_s5
+%   pdflatex main.tex
+%   biblatex (si utilisé)
+%   pdflatex main.tex
+%   pdflatex main.tex
+%
+% Moteur recommandé : pdfLaTeX
+% Ce document est conçu pour compiler avec pdfLaTeX sous Overleaf.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    citecolor=blue!50!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Projet 9 : Deep Hedging — Groupe 9}
+\fancyhead[R]{Compte rendu de la semaine 5}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% Page de garde incluse via \input{sections/1_rappel} etc.
+% Les sections sont incluses via \input{} ci-dessous.
+
+\input{sections/1_rappel}
+\clearpage
+\input{sections/2_bilan}
+\clearpage
+\input{sections/3_ia}
+\clearpage
+\input{sections/4_odoo}
+\clearpage
+\input{sections/5_tests}
+\clearpage
+\input{sections/6_gantt}
+\clearpage
+\input{sections/7_conclusion}
+
+\end{document}
