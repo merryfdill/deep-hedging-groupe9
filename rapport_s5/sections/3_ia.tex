@@ -1,0 +1,67 @@
+% 3_ia.tex : Partie IA (HedgeNet, analyse du delta, sensibilité aux coûts)
+\section{Partie IA : HedgeNet et Analyses}
+\label{sec:ia}
+
+\subsection{Résultats T16 : Analyse de HedgeNet}
+\label{subsec:t16}
+
+Le travail T16 (analyse du delta appris et effet du coût de transaction c), bien que prévu initialement en S5, a été réalisé en S4 par Sara LAMRAIDI. Les résultats principaux sont :
+
+\begin{itemize}
+    \item HedgeNet réduit l'écart-type du P&L d'environ 9 \% par rapport à la couverture Delta classique (écart-type 1,30 contre 1,42 pour Delta BS).
+    \item HedgeNet réduit les frais de transaction de 4,89 \% par rapport à la couverture Delta classique, pour les coûts positifs étudiés.
+    \item Tableau comparatif des trois stratégies sur 20 000 trajectoires (c = 0,001) :
+
+    \begin{tabular}{lrrr}
+    \toprule
+    Stratégie & Écart-type P&L & VaR 95 \% & CVaR 95 \% \\
+    \midrule
+    Naïve (sans couverture) & 14,47 & 30,80 & 43,26 \\
+    Delta Black-Scholes & 1,42 & 1,08 & 1,83 \\
+    HedgeNet & 1,30 & 0,90 & 1,70 \\
+    \bottomrule
+    \end{tabular}
+
+    \textit{Source : Notebook 05\_analyse\_hedgenet.ipynb, jeu de test 20 000 trajectoires, seed = 123.}
+\end{itemize}
+
+\subsection{Déploiement IA $\rightarrow$ Odoo (T17)}
+\label{subsec:t17}
+
+L'intégration du modèle HedgeNet dans le module Odoo a été validée. Pour les paramètres de référence :
+S0 = 100, K = 100, T = 1, r = 0,03, σ = 0,2, 30 pas, c = 0,001, 20 000 trajectoires, seed = 123 :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Indicateur} & \textbf{Valeur Python} & \textbf{Valeur Odoo} \\
+\midrule
+Moyenne du P&L & 1,2415 & 1,2415 \\
+Écart-type du P&L & 1,2972 & 1,2972 \\
+VaR 95 \% & 0,9037 & 0,9037 \\
+CVaR 95 \% & 1,7028 & 1,7028 \\
+Coût moyen & 0,2170 & 0,2170 \\
+Coût total & ≈ & 4 340,67 \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison des indicateurs Python vs Odoo (référence T17)}
+\end{table}
+
+\subsection{Analyse du Delta Appris}
+\label{subsec:delta_appris}
+
+L'analyse T16 (réalisée en S4) compare la position choisie par HedgeNet avec le Delta de Black-Scholes en fonction du prix du sous-jacent et étudie l'effet du coût de transaction c sur le risque et les frais. Les figures associées sont disponibles dans la documentation S4.
+
+\subsection{Sensibilité aux Coûts}
+\label{subsec:sensibilite_couts}
+
+L'analyse T16 indique que HedgeNet compense légèrement moins bien que Delta BS lorsqu'aucun coût n'est présent, mais qu'elle trouve un meilleur compromis entre couverture et coûts lorsque des coûts de transaction sont présents. La sensibilité aux coûts c a été étudiée sur plusieurs valeurs positives.
+
+\subsection{Éléments Clés}
+\begin{itemize}
+    \item Modèle entraîné : \texttt{models/hedgenet.pt}
+    \item Paramètres par défaut : S0=100, K=100, T=1, r=0,03, σ=0,2, 30 pas, c=0,001
+    \item Données : 20 000 trajectoires GBM, seed = 123
+    \item Outils : Python (PyTorch), Odoo (module cours\_derives)
+\end{itemize}

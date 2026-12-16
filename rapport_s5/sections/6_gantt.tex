@@ -1,0 +1,49 @@
+% 6_gantt.tex : Gantt Semaine 5
+\section{Gantt : Planifié vs Réalisé (Semaine 5)}
+\label{sec:gantt}
+
+Le tableau suivant distingue les tâches prévues, réalisées et partiellement validées pour la semaine 5, sur la base des preuves disponibles.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{llll}
+\toprule
+\textbf{Tâche} & \textbf{Prévu} & \textbf{Réalisé} & \textbf{Validé} \\
+\midrule
+T11 : Tests pytest (suite complète) & S5 & \checkmark (41 tests) & \checkmark \\
+T16 : Analyse HedgeNet (delta, effet c) & / (S4) & \checkmark (terminé S4) & \checkmark \\
+T17 : Résultats Odoo identiques à Python & S5 & \checkmark (T17 validé) & \checkmark \\
+T18 : Graphique comparatif T18 & S5--S6 & \includegraphics[height=3cm]{../docs/images/week_5/odoo_hedgenet_graphique.png} & Partiellement \\
+T19 : Tests intégration IA $\rightarrow$ Odoo & S5 & \checkmark (6 tests auto + 41 pytest) & \checkmark (tests auto) \\
+& & & ⚠ Tests manuels Odoo non vérifiés \\
+T20 & S6 & & Non commencé \\
+T23 & S6--S7 & & Non commencé \\
+T24 & S7 & & Non commencé \\
+Mini-CR J5 & S5 & & Non présenté (pas de preuve) \\
+\bottomrule
+\end{tabular}
+\caption{État d'avancement S5 : prévision vs réalisation vs validation}
+\end{table}
+
+\textbf{Commentaires :}
+\begin{itemize}
+    \item T11 est terminé avec la suite pytest réussie (41 tests passent).
+    \item T16 a été terminé en S4 (transfert à Sara à la fin de S4).
+    \item T17 est réalisé en S5 : résultats Odoo identiques aux valeurs Python.
+    \item Le graphique T18 est visible dans \texttt{docs/images/week_5/odoo\_hedgenet\_graphique.png} mais la tâche était planifiée sur S5--S6 et n'est pas complètement validée.
+    \item T19 a ses tests automatiques et le cas nominal documentés, mais les cas d'erreur Odoo restent à vérifier.
+    \item T20, T23, T24 sont prévus plus tard (S6--S7).
+    \item Le mini-compte rendu J5 est prévu en S5 mais n'est pas présenté ici sans preuve d'avancement.
+\end{itemize}
+
+\textbf{Résumé par tâche :}
+\begin{tabular}{ll}
+T11 & Terminé (41 pytest) \\
+T16 & Terminé (S4) \\
+T17 & Réalisé (Odoo validé) \\
+T18 & Partiellement validé (graphique présent) \\
+T19 & Tests auto validés, manques manuels \\
+T20--T24 & Planifiés S6--S7 \\
+Mini-CR J5 & Prévoir preuve \\
+\end{tabular}
+\end{table}

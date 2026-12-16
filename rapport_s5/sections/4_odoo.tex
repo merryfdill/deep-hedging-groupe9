@@ -1,0 +1,76 @@
+% 4_odoo.tex : Intégration Odoo et résultats
+\section{Intégration Odoo $\rightarrow$ IA (T17--T19)}
+\label{sec:odoo}
+
+\subsection{Bouton "Lancer la simulation"}
+
+Le module Odoo \texttt{cours\_derives} dispose d'un bouton \texttt{Lancer la simulation}. Lorsqu'il est déclenché, il :
+\begin{itemize}
+    \item Charge le modèle entraîné \texttt{models/hedgenet.pt} ;
+    \item Simule des trajectoires GBM selon les paramètres définis (S0, K, T, r, σ, nombre de pas, nombre de trajectoires, coût c, seed) ;
+    \item Calcule les Deltas via HedgeNet ;
+    \item Évalue les 3 stratégies (naïve, Delta BS, HedgeNet) ;
+    \item Stocke les indicateurs (moyenne P&L, écart-type, VaR, CVaR, coûts moyens et totaux) en base.
+\end{itemize}
+
+\subsection{Référentiel T17 : Résultats Odoo}
+
+Pour les paramètres de référence (S0=100, K=100, T=1, r=0,03, σ=0,2, 30 pas, c=0,001, 20 000 trajectoires, seed=123), les résultats obtenus dans Odoo sont identiques à ceux de la méthode Python :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Indicateur} & \textbf{Valeur attendue} & \textbf{Valeur Odoo} \\
+\midrule
+Prime Black-Scholes & 9,4134 & 9,4134 ✅ \\
+Moyenne du P&L & 1,2415 & 1,2415 ✅ \\
+Écart-type du P&L & 1,2972 & 1,2972 ✅ \\
+VaR 95 \% & 0,9037 & 0,9037 ✅ \\
+CVaR 95 \% & 1,7028 & 1,7028 ✅ \\
+Coût moyen & 0,2170 & 0,2170 ✅ \\
+Coût total & ≈ 4 340,67 & 4 340,67 ✅ \\
+Graphique comparatif affiché & Oui & Oui ✅ \\
+\bottomrule
+\end{tabular}
+\caption{Validation T17 : résultats Odoo identiques aux valeurs Python}
+\end{table}
+
+\subsection{Graphiques et Captures d'écran}
+
+Les figures suivantes sont incluses dans ce rapport. Chemins vérifiés par rapport au dépôt :
+
+\begin{itemize}
+    \item \textbf{odoo\_hedgenet\_resultats.png} : capture affichant les indicateurs P&L, VaR, CVaR, coûts (fichier \textit{81\,012 octets}, \texttt{docs/images/week\_5/}).
+    \item \textbf{odoo\_hedgenet\_graphique.png} : graphique comparatif HedgeNet vs Delta de Black-Scholes (fichier \textit{129\,433 octets}, \texttt{docs/images/week\_5/}).
+    \item \textbf{delta\_hedgenet\_vs\_bs.png} : comparaison des deltasy (fichier \textit{152\,355 octets}, \texttt{docs/images/week\_5/}).
+    \item \textbf{effet\_delta\_précédent.png} : étude de l'effet du delta précédent (fichier \textit{129\,433 octets}, \texttt{docs/images/week\_5/}).
+    \item \textbf{sensibilité\_couts\_hedgenet.png} : sensibilité aux coûts de transaction (fichier \textit{141\,686 octets}, \texttt{docs/images/week\_5/}).
+    \item \textbf{button\_sumilation\_termine.png} : bouton "Lancer la simulation" terminé (fichier \textit{8\,188 octets}, \texttt{docs/images/week\_5/}).
+\end{itemize}
+
+\textit{Légendes françaises :}
+\begin{itemize}
+    \item Figure \ref{fig:odoo-resultats} : Résultats HedgeNet sur Odoo.
+    \item Figure \ref{fig:odoo-graphique} : Graphique comparatif HedgeNet vs Delta de Black-Scholes.
+    \item Figure \ref{fig:delta-comparaison} : Comparaison Delta HedgeNet vs Delta Black-Scholes.
+    \item Figure \ref{fig:effet-delta} : Effet du delta précédent sur la position de couverture.
+    \item Figure \ref{fig:sensibilite-couts} : Sensibilité aux coûts de transaction avec HedgeNet.
+    \item Figure \ref{fig:button-termine} : Bouton "Lancer la simulation" finalisé.
+\end{itemize}
+
+\subsection{Cas d'erreur (à vérifier manuellement)}
+
+La section 2.2 de \texttt{docs/tests\_integration\_s5.md} répertorie les cas d'erreur que le bouton Odoo doit refuser :
+\begin{itemize}
+    \item Prix initial nul ou négatif (S0 = 0) : message attendu « Le prix initial et le strike doivent être positifs. »
+    \item Volatilité nulle (σ = 0) : message attendu « La maturité et la volatilité doivent être positives. »
+    \item Coût de transaction négatif (c = −0,01) : message attendu « Le coût de transaction ne peut pas être négatif. »
+    \item Zéro trajectoire : message attendu « Le nombre de trajectoires et le nombre de pas doivent être positifs. »
+    \item Modèle absent (hedgenet.pt renommé) : message attendu « Fichier modèle 'models/hedgenet.pt' introuvable… »
+\end{itemize}
+Ces tests sont prévus dans le code (\texttt{action\_lancer\_simulation}) mais n'ont pas été vérifiés manuellement dans Odoo.
+
+\subsection{Avertissement portabilité}
+
+La documentation signale l'absence de PyTorch et matplotlib dans \texttt{docker-compose.yml} comme risque de portabilité. Bien que le fonctionnement soit confirmé sur l'environnement actuel, ce point est à surveiller pour les déploiements sur d'autres postes. Statut : point de vigilance.

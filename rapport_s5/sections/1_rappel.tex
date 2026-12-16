@@ -1,0 +1,18 @@
+% 1_rappel.tex : Rappel du projet et contexte
+\section{Rappel du Projet Deep Hedging}
+\label{sec:rappel}
+
+Le projet Deep Hedging démontre l'impossibilité d'une couverture parfaite d'options en raison du rééquilibrage discret et des coûts de transaction. Cette limitation conduit au développement de HedgeNet, un réseau de neurones qui apprend une stratégie de couverture optimale en minimisant la variance du profit et perte (P&L). La stratégie est comparée à la couverture Delta classique de Black-Scholes et à une stratégie naïve, puis intégrée dans le module Odoo \texttt{cours\_derives}.
+
+\textbf{Objectif de la Semaine 5 :} L'intégration IA $\rightarrow$ Odoo. Le bouton "Lancer la simulation" dans Odoo utilise le modèle HedgeNet entraîné pour générer des simulations, calcule les statistiques clés (moyenne P&L, écart-type, VaR, CVaR, coûts) et affiche les résultats. L'objectif est de finaliser l'intégration et de valider les tests d'intégration automatisés.
+
+\textbf{Structure du Compte Rendu :} Ce document présente l'accomplissement de la semaine 5, distinguant les éléments vérifiés (tests automatisés, résultats validés) des éléments à venir (tests manuels de validation des erreurs). Il inclut des tableaux récapitulatifs, des captures d'écran, et le suivi Gantt mis à jour.
+
+\textbf{Membres du Groupe 9 :}
+\begin{itemize}
+    \item Mouaad ESSAGHIR — Chef de projet
+    \item Sara LAMRAIDI — Ingénieure IA
+    \item Aymane BAKACHE — Développeur Odoo
+    \item Meryem EL FDILL — Testeuse / Intégration
+    \item Marouane BAKRIM — Quant / Data
+\end{itemize}

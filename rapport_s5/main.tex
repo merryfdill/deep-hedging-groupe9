@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    citecolor=blue!50!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Projet 9 : Deep Hedging — Groupe 9}
+\fancyhead[R]{Compte rendu de la semaine 5}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% Page de garde
+\begin{titlepage}
+    \centering
+    {\scshape\LARGE École Nationale des Sciences Appliquées de Safi\par}
+    \vspace{1.5cm}
+    {\scshape\Large Filière : Informatique Décisionnelle et IA\par}
+    {\scshape\large Module : Finance des Marchés et ERP\par}
+    \vspace{2cm}
+    {\huge\bfseries Projet 9 : Deep Hedging\par}
+    \vspace{1cm}
+    {\Large\scshape Compte rendu de la Semaine 5\par}
+    \vspace{0.5cm}
+    {\large\itshape Intégration Odoo $\rightarrow$ IA (HedgeNet) et Validation\par}
+    \vspace{2cm}
+
+    \begin{tabular}{ll}
+        \textbf{Chef de projet :} & Mouaad ESSAGHIR \\
+        \textbf{Ingénieure IA :} & Sara LAMRAIDI \\
+        \textbf{Développeur Odoo :} & Aymane BAKACHE \\
+        \textbf{Testeuse / Intégration :} & Meryem EL FDILL \\
+        \textbf{Quant / Data :} & Marouane BAKRIM \\
+    \end{tabular}
+
+    \vspace{1.5cm}
+    \textbf{Encadré par :} Pr. Abdelilah JRAIFI \\
+    \vspace{0.5cm}
+    Département Informatique --- ENSA Safi \\
+    Année universitaire : 2026--2027 \\
+    \vspace{0.5cm}
+    \textit{Date :} Décembre 2026
+\end{titlepage}
+
+\clearpage
+
+% Inclusion des sections
+\input{sections/1_rappel}
+\input{sections/2_bilan}
+\input{sections/3_ia}
+\input{sections/4_odoo}
+\input{sections/5_tests}
+\input{sections/6_gantt}
+\input{sections/7_conclusion}
+
+\end{document}

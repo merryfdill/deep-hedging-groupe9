@@ -1,0 +1,70 @@
+% 5_tests.tex : Tests et validation
+\section{Tests et Validation}
+\label{sec:tests}
+
+\subsection{Tests automatisés (pytest)}
+
+La suite pytest du dépôt compte 41 tests qui passent :
+\begin{verbatim}
+python -m pytest tests/ -v
+\end{verbatim}
+
+Ces tests couvrent :
+\begin{itemize}
+    \item Le simulateur GBM et le calcul du P&L.
+    \item Le calcul des Deltas (naïve, Black-Scholes, HedgeNet).
+    \item La chaîne d'intégration complète (simulation $\rightarrow$ modèle $\rightarrow$ deltas $\rightarrow$ indicateurs).
+    \item La présence du modèle \texttt{models/hedgenet.pt}.
+    \item La comparaison HedgeNet vs Black-Scholes (réduction du risque).
+    \item Le fonctionnement avec différents paramètres.
+\end{itemize}
+
+Test T19 (6 tests d'intégration automatiques) :
+\begin{itemize}
+    \item \texttt{test\_modele\_pt\_present} : le fichier \texttt{models/hedgenet.pt} est présent.
+    \item \texttt{test\_chaine\_complete\_renvoie\_les\_3\_strategies} : les 3 stratégies sont évaluées.
+    \item \texttt{test\_deltas\_hedgenet\_valides} : deltas de forme (20 000, 30), entre 0 et 1, sans NaN.
+    \item \texttt{test\_resultats\_identiques\_a\_s3} : mêmes résultats qu'en S3 (écart-type 1,297 contre 1,420).
+    \item \texttt{test\_hedgenet\_meilleur\_que\_black\_scholes} : HedgeNet réduit le risque.
+    \item \texttt{test\_chaine\_avec\_autres\_parametres} : la chaîne marche avec d'autres paramètres.
+\end{itemize}
+
+Statut : tous les 41 tests (incluant les 6 T19) passent.
+
+\subsection{Validation T17 : Odoo $\leftrightarrow$ Python}
+
+La comparaison T17 confirme que les résultats Odoo sont identiques aux valeurs Python :
+\begin{itemize}
+    \item Moyenne P&L : 1,2415 des deux côtés.
+    \item Écart-type du P&L : 1,2972 des deux côtés.
+    \item VaR 95 \% : 0,9037 des deux côtés.
+    \item CVaR 95 \% : 1,7028 des deux côtés.
+    \item Coût moyen : 0,2170 des deux côtés.
+    \item Coût total : 4 340,67 (Odoo).
+\end{itemize}
+
+\subsection{Tests manuels Odoo (saisies invalides)}
+
+Selon \texttt{docs/tests\_integration\_s5.md} section 2.2, les tests manuels suivants restent à effectuer :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Cas} & \textbf{Saisie} & \textbf{Message attendu} \\
+\midrule
+Prix nul/négatif & S0 = 0 & « Le prix initial et le strike doivent être positifs. » \\
+Volatilité nulle & σ = 0 & « La maturité et la volatilité doivent être positives. » \\
+Coût négatif & c = −0,01 & « Le coût de transaction ne peut pas être négatif. » \\
+Zéro trajectoire & 0 trajectoire & « Le nombre de trajectoires et le nombre de pas doivent être positifs. » \\
+Modèle absent & hedgenet.pt renommé & « Fichier modèle 'models/hedgenet.pt' introuvable… » \\
+\bottomrule
+\end{tabular}
+\caption{Tests manuels Odoo à effectuer}
+\end{table}
+
+Ces tests sont prévus dans la fonction \texttt{action\_lancer\_simulation} mais n'ont pas été vérifiés manuellement.
+
+\subsection{Problème de portabilité}
+
+La documentation signale que \texttt{docker-compose.yml} n'installe pas PyTorch ni matplotlib dans l'image \texttt{odoo:17}. C'est un risque de portabilité : le module risque de ne pas se charger sur un autre poste. Statut : point de vigilance, non confirmé comme défaillant sur l'environnement actuel.
